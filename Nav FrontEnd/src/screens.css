@@ -1,0 +1,201 @@
+/* Extra styles for the Building, Floor, and Settings screens.
+   Loads after home.css and reuses its colors and card styles. */
+
+/* ---------- Navy header (Building / Floor screens) ---------- */
+
+.hero--navy {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: calc(24px + env(safe-area-inset-top)) 24px 22px;
+  background: var(--navy);
+  color: #fff;
+  border-radius: 0;
+  border-bottom: 3px solid var(--gold);
+}
+
+.hero--sticky {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+}
+
+.hero-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.back {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  margin-left: -4px;
+  border-radius: 999px;
+  color: #fff;
+}
+
+.back svg {
+  stroke-width: 2.6;
+}
+
+.hero-kicker {
+  color: var(--gold);
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+}
+
+.hero--navy .hero-title {
+  margin: 0;
+  color: #fff;
+  font-size: 34px;
+}
+
+.hero-meta {
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+/* ---------- Search box ---------- */
+
+.search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 6px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: #fff;
+}
+
+.search svg {
+  color: var(--navy);
+  stroke-width: 2.4;
+}
+
+.search input {
+  width: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 14px;
+}
+
+.search input::placeholder {
+  color: var(--muted);
+}
+
+.search:focus-within {
+  box-shadow: 0 0 0 3px var(--gold);
+}
+
+/* ---------- Section header with a count ---------- */
+
+.section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.section-count {
+  color: var(--muted);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+/* ---------- Rows ---------- */
+
+.card--top {
+  align-items: flex-start;
+}
+
+.card--top .card-icon {
+  margin-top: 1px;
+}
+
+.card--disabled .card-icon {
+  color: var(--chevron);
+}
+
+.card--disabled .card-title {
+  color: var(--faint);
+}
+
+.card--disabled .card-sub {
+  color: #c2c7d0;
+}
+
+.list .card--disabled:hover,
+.list .card--disabled:active {
+  background: transparent;
+}
+
+.badge {
+  flex-shrink: 0;
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: var(--tint);
+  color: var(--navy);
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.card-value {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.empty {
+  margin: 24px 0;
+  color: var(--muted);
+  font-size: 14px;
+  text-align: center;
+}
+
+/* ---------- On/off switch (Settings) ---------- */
+
+.switch {
+  position: relative;
+  flex-shrink: 0;
+  width: 51px;
+  height: 31px;
+  border-radius: 999px;
+  background: #d5d9e2;
+  transition: background 0.2s ease;
+}
+
+.switch::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 27px;
+  height: 27px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+  transition: transform 0.2s ease;
+}
+
+.switch[aria-checked="true"] {
+  background: var(--blue);
+}
+
+.switch[aria-checked="true"]::after {
+  transform: translateX(20px);
+}
+
+/* Touch screens: don't leave a row highlighted after it's tapped */
+@media (hover: none) {
+  .list .card:hover {
+    background: transparent;
+  }
+}
