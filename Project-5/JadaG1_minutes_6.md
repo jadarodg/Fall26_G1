@@ -26,16 +26,37 @@ The front end asks the API for the Floor 1 directory. If the API is not running 
 
 ### Next steps
 
-- Put the back-end files and the finished front end in the group repository.
-- Test search, room page, Saved, and dark mode before submitting. **(Me)**
+- Put the back-end files and the finished front end in the group repository. **(Done, Dec 4)**
+- Test search, room page, Saved, and dark mode before submitting. **(Done, Dec 4, see below)**
 - Submit the final repository link. **(Everyone)**
+
+### Work completed after the meeting (Dec 4)
+
+**What I added to the front end**
+- Home search for rooms, such as "BCB 119", with an empty message when nothing matches.
+- A room page with the Floor 1 plan and a red pin on the room, plus a Save room button.
+- A Saved screen that keeps saved rooms on the device.
+- A General Map page with the Floor 1 plan.
+- A working light/dark choice under Settings, App appearance. It is remembered after a reload.
+- The Floor 1 list now shows the real room list from the back end instead of sample rooms.
+- The Campus setting now says Albany State.
+
+**What I tested**
+- Back end starts with `npm start` and prints "Server running on http://localhost:3000" and "Connected to the campus database."
+- Front end runs with `npm run dev` and the lint and build commands pass.
+- Searching "BCB 119" finds Room 119, and its page shows the pin on the map.
+- Searching "zzz" shows the "No room matches" message.
+- Room 130 has no confirmed spot on the map, so its page shows the details and a note instead of a pin.
+- Saving the Auditorium puts it on the Saved screen.
+- Dark mode works on Settings and Saved. I found the header text hard to read in dark mode and fixed it.
+
+**Problem found while testing**
+- On my computer the back end would not start at first because the `sqlite3` package's install step was blocked by npm, so its compiled file was missing. Running `npx --no-install prebuild-install -r napi` inside `school-map-backend/node_modules/sqlite3` fixed it.
 
 ### Task assignment
 
 | Member | Item | Status |
 | ------ | ---- | ------ |
-| Jada | Front end: room search, room page, Saved, General Map, Settings appearance. Project minutes and repository | Delivered |
+| Jada | Front end: room search, room page, Saved, General Map, Settings appearance. Project minutes and repository | Delivered and tested |
 | Garret | Back end: Express API, SQLite database, Floor 1 directory and map data | Delivered |
 | Amirah | Home/Search screen and BCB interior design | Delivered |
-
-
