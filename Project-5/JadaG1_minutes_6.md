@@ -27,15 +27,15 @@ The front end asks the API for the Floor 1 directory. If the API is not running 
 ### Next steps
 
 - Put the back-end files and the finished front end in the group repository.
-- Test search, room page, Saved, and dark mode before submitting. **(confirm who tests which screen)**
-- Submit the final repository link. **(confirm who submits)**
+- Test search, room page, Saved, and dark mode before submitting. **(Me)**
+- Submit the final repository link. **(Everyone)**
 
 ### Task assignment
 
 | Member | Item | Status |
 | ------ | ---- | ------ |
-| Jada | Front end: room search, room page, Saved, General Map, Settings appearance. Project minutes and repository | Implemented |
+| Jada | Front end: room search, room page, Saved, General Map, Settings appearance. Project minutes and repository | Delivered |
 | Garret | Back end: Express API, SQLite database, Floor 1 directory and map data | Delivered |
-| Amirah | Home/Search screen and BCB interior design | **(confirm final status)** |
+| Amirah | Home/Search screen and BCB interior design | Delivered |
 
-*Items marked (confirm) were not recorded at the meeting and need to be checked with the team before this is submitted.*
+
