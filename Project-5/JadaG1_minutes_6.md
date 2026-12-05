@@ -4,6 +4,10 @@
 
 ## Meeting 6 (final meeting) — Tuesday, Dec 1, 11:00 AM–12:00 PM | Duration: 1 hour
 
+**Date:** Tuesday, December 1, 2026, 11:00 AM–12:00 PM
+
+**Attendees:** Jada Rodgers, Garret Godwin, Amirah Muhammad
+
 ### Issues discussed
 
 **1. Where the project stands**
@@ -41,6 +45,10 @@ The front end asks the API for the Floor 1 directory. If the API is not running 
 - The Floor 1 list now shows the real room list from the back end instead of sample rooms.
 - The Campus setting now says Albany State.
 
+**Project 5 files I added**
+- `ai-prompt.md`: the prompt document for the AI, with the five sections from the instructions.
+- `campus-navigator-app/`: a React Native Expo version of the Campus Navigator prototype. It was created with `npx create-expo-app` and the screens were generated with AI from the prompt. Tapping Find a Building opens the building, Floor 1 opens the room list, and a room opens its page with the map and a Save button. It also has Saved and Settings tabs.
+
 **What I tested**
 - Back end starts with `npm start` and prints "Server running on http://localhost:3000" and "Connected to the campus database."
 - Front end runs with `npm run dev` and the lint and build commands pass.
@@ -48,6 +56,7 @@ The front end asks the API for the Floor 1 directory. If the API is not running 
 - Searching "zzz" shows the "No room matches" message.
 - Room 130 has no confirmed spot on the map, so its page shows the details and a note instead of a pin.
 - Saving the Auditorium puts it on the Saved screen.
+- The Expo app has no type errors and bundles for web and Android. 
 - Dark mode works on Settings and Saved. I found the header text hard to read in dark mode and fixed it.
 
 **Problem found while testing**
