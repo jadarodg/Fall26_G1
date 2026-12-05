@@ -323,3 +323,8 @@
   background: #0033a0;
   color: #fff;
 }
+
+/* Keep the gold header text dark blue in dark mode so it stays readable */
+:root[data-theme="dark"] .hero:not(.hero--navy) {
+  color: #0033a0;
+}
