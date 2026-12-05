@@ -1,17 +1,17 @@
 import { Link } from "react-router-dom";
 import Icon from "../components/Icon";
 import TabBar from "../components/TabBar";
+import useLocations from "../lib/useLocations";
 
-// Later this can come from GET /api/buildings/:id and /api/buildings/:id/floors
 const BUILDING = {
   name: "Billy C. Black",
   code: "BCB",
-  description: "Classrooms & faculty offices",
-  access: "Accessible entrances on the north and east sides of the building.",
-  locationCount: 14,
+  description: "Classrooms and campus spaces",
+  access: "Albany State University. Floor 1 is mapped; floors 2 and 3 are coming.",
 };
 
 export default function BuildingScreen() {
+  const { locations } = useLocations();
   return (
     <div className="screen">
       <header className="hero hero--navy">
@@ -44,14 +44,14 @@ export default function BuildingScreen() {
         <section className="section">
           <div className="section-head">
             <h2 className="section-label">SELECT A FLOOR</h2>
-            <span className="section-count">{BUILDING.locationCount} locations</span>
+            <span className="section-count">{locations.length || "…"} locations</span>
           </div>
           <div className="list">
             <Link to="/floor/1" className="card">
               <Icon name="floor" className="card-icon" />
               <span className="card-text">
                 <span className="card-title">Floor 1</span>
-                <span className="card-sub">Lobby, classrooms, main entrance</span>
+                <span className="card-sub">Classrooms, auditorium, student area</span>
               </span>
               <Icon name="chevron" size={18} className="chevron" />
             </Link>
@@ -72,7 +72,7 @@ export default function BuildingScreen() {
               <Icon name="accessible" className="card-icon" />
               <span className="card-text">
                 <span className="card-title">Accessible routes</span>
-                <span className="card-sub">Marked in the Floor 1 location list</span>
+                <span className="card-sub">Not mapped yet. Routes are not available in this version.</span>
               </span>
             </div>
           </div>

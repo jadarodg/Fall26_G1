@@ -1,4 +1,7 @@
 import { useEffect, useRef, useState } from "react";
+import { Link } from "react-router-dom";
+import useLocations from "./lib/useLocations";
+import { searchLocations, typeLabel } from "./lib/locations";
 import "./home.css";
 
 const ICONS = {
@@ -43,6 +46,10 @@ function Icon({ name, size = 20, className }) {
 // Return true when the page exists; otherwise "Coming soon" shows.
 export default function HomeScreen({ onNavigate }) {
   const [toast, setToast] = useState("");
+  const [query, setQuery] = useState("");
+  const { locations } = useLocations();
+  const q = query.trim();
+  const results = q ? searchLocations(locations, q) : [];
   const timer = useRef();
 
   useEffect(() => () => clearTimeout(timer.current), []);
@@ -69,6 +76,41 @@ export default function HomeScreen({ onNavigate }) {
 
       <main className="content">
         <section className="section">
+          <h2 className="section-label">FIND A ROOM</h2>
+          <label className="search search--card">
+            <Icon name="search" size={18} />
+            <input
+              type="search"
+              placeholder="Try BCB 119 or auditorium"
+              value={query}
+              onChange={(event) => setQuery(event.target.value)}
+              aria-label="Search for a room"
+            />
+          </label>
+          {q && results.length > 0 && (
+            <div className="list">
+              {results.slice(0, 8).map((loc) => (
+                <Link key={loc.id} to={`/room/${loc.id}`} className="card">
+                  <Icon name="room" className="card-icon" />
+                  <span className="card-text">
+                    <span className="card-title">{loc.name}</span>
+                    <span className="card-sub">
+                      {typeLabel(loc.type)} · Billy C. Black · Floor 1
+                    </span>
+                  </span>
+                  <Icon name="chevron" size={18} className="chevron" />
+                </Link>
+              ))}
+            </div>
+          )}
+          {q && results.length === 0 && (
+            <p className="empty">
+              No room matches "{q}". Check the number, or browse the building.
+            </p>
+          )}
+        </section>
+
+        <section className="section">
           <h2 className="section-label">GET STARTED</h2>
           <button
             type="button"
@@ -80,7 +122,7 @@ export default function HomeScreen({ onNavigate }) {
             </span>
             <span className="card-text">
               <span className="card-title">Find a Building</span>
-              <span className="card-sub">Search by name or code, like BCB</span>
+              <span className="card-sub">Billy C. Black (BCB), Floor 1</span>
             </span>
             <Icon name="chevron" size={18} className="chevron" />
           </button>
@@ -93,7 +135,7 @@ export default function HomeScreen({ onNavigate }) {
               <Icon name="map" className="card-icon" />
               <span className="card-text">
                 <span className="card-title">General Map</span>
-                <span className="card-sub">Browse the full campus map</span>
+                <span className="card-sub">Billy C. Black floor plan</span>
               </span>
               <Icon name="chevron" size={18} className="chevron" />
             </button>
@@ -106,7 +148,7 @@ export default function HomeScreen({ onNavigate }) {
               <span className="card-text">
                 <span className="card-title">Settings</span>
                 <span className="card-sub">
-                  Campus, accessible routes, alerts
+                  Appearance and preferences
                 </span>
               </span>
               <Icon name="chevron" size={18} className="chevron" />

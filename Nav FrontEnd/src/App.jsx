@@ -11,11 +11,16 @@ import HomeScreen from "./HomeScreen";
 import BuildingScreen from "./screens/BuildingScreen";
 import FloorScreen from "./screens/FloorScreen";
 import SettingsScreen from "./screens/SettingsScreen";
+import RoomScreen from "./screens/RoomScreen";
+import SavedScreen from "./screens/SavedScreen";
+import MapScreen from "./screens/MapScreen";
 import "./screens.css";
 
 // Home screen buttons -> page paths. Anything missing shows "Coming soon".
 const HOME_ROUTES = {
   building: "/building",
+  map: "/map",
+  saved: "/saved",
   settings: "/settings",
 };
 
@@ -49,6 +54,9 @@ export default function App() {
         <Route path="/" element={<Home />} />
         <Route path="/building" element={<BuildingScreen />} />
         <Route path="/floor/:floorId" element={<FloorScreen />} />
+        <Route path="/room/:roomId" element={<RoomScreen />} />
+        <Route path="/map" element={<MapScreen />} />
+        <Route path="/saved" element={<SavedScreen />} />
         <Route path="/settings" element={<SettingsScreen />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>

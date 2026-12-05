@@ -2,49 +2,30 @@ import { useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import Icon from "../components/Icon";
 import TabBar from "../components/TabBar";
+import RoomRow from "../components/RoomRow";
+import FloorMap from "../components/FloorMap";
+import useLocations from "../lib/useLocations";
+import { searchLocations } from "../lib/locations";
+import { useSavedRooms } from "../lib/storage";
 
-// Floor 1 of Billy C. Black. Later this can come from
-// GET /api/floors/:floorId/locations
-const FLOOR_1 = [
-  {
-    title: "CLASSROOMS",
-    items: [
-      { name: "Room 101", detail: "Lecture hall · Seats 60", icon: "room" },
-      { name: "Room 104", detail: "Seminar room · Seats 24", icon: "room" },
-    ],
-  },
-  {
-    title: "ELEVATORS & STAIRS",
-    items: [
-      { name: "Main Elevator", detail: "Near the north entrance", icon: "elevator", accessible: true },
-      { name: "East Stairwell", detail: "Connects floors 1–3", icon: "stairs" },
-    ],
-  },
-  {
-    title: "RESTROOMS & ENTRANCES",
-    items: [
-      { name: "Restroom", detail: "Across from Room 101", icon: "restroom" },
-      { name: "North Entrance", detail: "Main accessible entry", icon: "entrance", accessible: true },
-    ],
-  },
+// Order the groups are shown in
+const GROUPS = [
+  { title: "CLASSROOMS", types: ["ROOM"] },
+  { title: "OTHER SPACES", types: ["AUDITORIUM", "STUDENT_AREA"] },
 ];
 
 export default function FloorScreen() {
   const { floorId } = useParams();
   const [query, setQuery] = useState("");
+  const { locations, loading } = useLocations();
+  const { isSaved } = useSavedRooms();
 
-  const groups = floorId === "1" ? FLOOR_1 : [];
-  const q = query.trim().toLowerCase();
-
-  // Keep only rooms that match the search, and hide groups with no matches
-  const visible = groups
-    .map((group) => ({
-      ...group,
-      items: group.items.filter(
-        (item) => !q || `${item.name} ${item.detail}`.toLowerCase().includes(q)
-      ),
-    }))
-    .filter((group) => group.items.length > 0);
+  const onFloor = floorId === "1" ? locations : [];
+  const matches = searchLocations(onFloor, query.trim());
+  const groups = GROUPS.map((group) => ({
+    ...group,
+    items: matches.filter((loc) => group.types.includes(loc.type)),
+  })).filter((group) => group.items.length > 0);
 
   return (
     <div className="screen">
@@ -69,27 +50,27 @@ export default function FloorScreen() {
       </header>
 
       <main className="content">
-        {visible.map((group) => (
+        {floorId === "1" && !query.trim() && (
+          <section className="section">
+            <h2 className="section-label">FLOOR PLAN</h2>
+            <FloorMap />
+          </section>
+        )}
+
+        {groups.map((group) => (
           <section className="section" key={group.title}>
             <h2 className="section-label">{group.title}</h2>
             <div className="list">
-              {group.items.map((item) => (
-                <div className="card" key={item.name}>
-                  <Icon name={item.icon} className="card-icon" />
-                  <span className="card-text">
-                    <span className="card-title">{item.name}</span>
-                    <span className="card-sub">{item.detail}</span>
-                  </span>
-                  {item.accessible && <span className="badge">Accessible</span>}
-                </div>
+              {group.items.map((loc) => (
+                <RoomRow key={loc.id} loc={loc} saved={isSaved(loc.id)} />
               ))}
             </div>
           </section>
         ))}
 
-        {visible.length === 0 && (
+        {groups.length === 0 && !loading && (
           <p className="empty">
-            {groups.length === 0
+            {floorId !== "1"
               ? `Floor ${floorId} isn't available yet.`
               : `No rooms match "${query}".`}
           </p>

@@ -1,7 +1,7 @@
-import { useState } from "react";
 import Icon from "../components/Icon";
 import TabBar from "../components/TabBar";
 import useToast from "../components/useToast";
+import { useAccessibleRoutes, useTheme } from "../lib/storage";
 
 // One settings row. Pass `value` for the grey text on the right.
 function Row({ icon, title, sub, value, onClick }) {
@@ -19,7 +19,8 @@ function Row({ icon, title, sub, value, onClick }) {
 }
 
 export default function SettingsScreen() {
-  const [accessibleRoutes, setAccessibleRoutes] = useState(true);
+  const [accessibleRoutes, setAccessibleRoutes] = useAccessibleRoutes();
+  const [theme, setTheme] = useTheme();
   const { toast, show } = useToast();
   const soon = () => show("Coming soon");
 
@@ -38,12 +39,12 @@ export default function SettingsScreen() {
         <section className="section">
           <h2 className="section-label">MAP &amp; ROUTES</h2>
           <div className="list">
-            <Row icon="building" title="Campus" sub="Choose your starting campus" value="Tempe" onClick={soon} />
+            <Row icon="building" title="Campus" sub="Only Albany State is mapped" value="Albany State" onClick={() => show("Albany State is the only campus right now")} />
             <div className="card">
               <Icon name="accessible" className="card-icon" />
               <span className="card-text">
                 <span className="card-title">Accessible routes</span>
-                <span className="card-sub">Step-free paths and entrances</span>
+                <span className="card-sub">Saved for when routing is added</span>
               </span>
               <button
                 type="button"
@@ -54,7 +55,13 @@ export default function SettingsScreen() {
                 onClick={() => setAccessibleRoutes(!accessibleRoutes)}
               />
             </div>
-            <Row icon="sun" title="Map appearance" sub="Light or dark map" value="Light" onClick={soon} />
+            <Row
+              icon="sun"
+              title="App appearance"
+              sub="Light or dark"
+              value={theme === "dark" ? "Dark" : "Light"}
+              onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
+            />
           </div>
         </section>
 

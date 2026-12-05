@@ -1,16 +1,13 @@
 import { useNavigate } from "react-router-dom";
 import Icon from "./Icon";
-import useToast from "./useToast";
 
 // Bottom navigation shared by every screen.
-// active is "map" or "settings".
+// active is "map", "saved" or "settings".
 export default function TabBar({ active }) {
   const navigate = useNavigate();
-  const { toast, show } = useToast();
-
   const tabs = [
-    { id: "map", label: "Map", icon: "map", onClick: () => navigate("/") },
-    { id: "saved", label: "Saved", icon: "bookmark", onClick: () => show("Coming soon") },
+    { id: "map", label: "Map", icon: "map", onClick: () => navigate("/map") },
+    { id: "saved", label: "Saved", icon: "bookmark", onClick: () => navigate("/saved") },
     { id: "settings", label: "Settings", icon: "settings", onClick: () => navigate("/settings") },
   ];
 
@@ -30,7 +27,6 @@ export default function TabBar({ active }) {
           </button>
         ))}
       </nav>
-      {toast}
     </>
   );
 }
